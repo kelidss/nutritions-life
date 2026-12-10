@@ -37,3 +37,7 @@ desktop.ini
 *.temp
 *.swp
 *.swo
+
+# Credenciais locais da Cloudflare (wrangler)
+.dev.vars
+.wrangler/

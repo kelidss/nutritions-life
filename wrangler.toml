@@ -1,0 +1,6 @@
+# Configuração da hospedagem na Cloudflare Pages.
+name = "nutritions-life"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-06-01"
+# Necessário para as funções de pagamento (node:crypto e Buffer).
+compatibility_flags = ["nodejs_compat"]

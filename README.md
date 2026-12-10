@@ -29,7 +29,18 @@ Fluxo:
 | `api/webhook.js` | Notificação do Mercado Pago + e-mail |
 | `api/_lib/shared.js` | Preço, assinatura dos links, chamadas ao Mercado Pago e e-mail |
 
-### Publicar na Vercel
+### Publicar na Cloudflare Pages (hospedagem oficial)
+
+As rotas `/api/*` rodam como Pages Functions: cada arquivo em `functions/api/` chama a função correspondente de `api/` através de `api/_lib/cloudflare.js`. O `wrangler.toml` define a pasta publicada (`dist`) e liga `nodejs_compat`.
+
+1. Cloudflare → **Workers e Pages** → **Criar** → aba **Pages** → **Conectar ao Git** → repositório `kelidss/nutritions-life`.
+2. Build: comando `npm run build`, pasta de saída `dist`.
+3. Em **Configurações → Variáveis e segredos**, cadastre as variáveis do `.env.example` (token como **Segredo**).
+4. Em **Domínios personalizados**, adicione `nutritionslife.com.br` e `www.nutritionslife.com.br`.
+
+Testar localmente no ambiente da Cloudflare: copie as variáveis para `.dev.vars`, rode `npm run build` e depois `npx wrangler pages dev dist`.
+
+### Publicar na Vercel (alternativa)
 
 1. Em vercel.com, **Add New → Project** e importe o repositório `kelidss/nutritions-life` (a Vercel detecta Vite sozinha).
 2. Em **Settings → Environment Variables**, cadastre as variáveis do `.env.example`. Comece com o token de **teste** (`TEST-...`).
