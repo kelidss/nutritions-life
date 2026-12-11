@@ -9,7 +9,9 @@ export function env(name, fallback = "") {
 }
 
 export function siteUrl(req) {
-  const configured = env("SITE_URL").replace(/\/$/, "");
+  let configured = env("SITE_URL").trim().replace(/\/$/, "");
+  // Aceita "nutritionslife.com.br" ou "www..." sem o protocolo: completa com https://.
+  if (configured && !/^https?:\/\//.test(configured)) configured = `https://${configured}`;
   if (configured) return configured;
   const host = req.headers["x-forwarded-host"] || req.headers.host;
   const proto = req.headers["x-forwarded-proto"] || (String(host).startsWith("localhost") ? "http" : "https");
