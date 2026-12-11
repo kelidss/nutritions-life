@@ -23,7 +23,6 @@ export default async function handler(req, res) {
       };
     } else {
       const { guides, total: guidesTotal } = priceGuides(body.guides);
-      // Trava de segurança: só cobra guias cujo PDF já está configurado para download.
       const missing = guides.filter((guide) => !guideFileUrl(guide.id));
       if (missing.length) {
         return sendJson(res, 503, { error: `Venda online dos guias ainda não liberada (${missing.map((guide) => guide.title).join(", ")}).` });
