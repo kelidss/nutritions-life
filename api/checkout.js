@@ -1,5 +1,5 @@
 // POST /api/checkout  { guides: ["temperos", ...] }  ou  { plan: 0, package: 2 }  →  { url } da página de pagamento do Mercado Pago
-import { isTestToken, mercadoPago, priceGuides, pricePlan, readJson, sendJson, siteUrl } from "./_lib/shared.js";
+import { guideFileUrl, isTestToken, mercadoPago, priceGuides, pricePlan, readJson, sendJson, siteUrl } from "./_lib/shared.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return sendJson(res, 405, { error: "Use POST." });
@@ -23,6 +23,11 @@ export default async function handler(req, res) {
       };
     } else {
       const { guides, total: guidesTotal } = priceGuides(body.guides);
+      // Trava de segurança: só cobra guias cujo PDF já está configurado para download.
+      const missing = guides.filter((guide) => !guideFileUrl(guide.id));
+      if (missing.length) {
+        return sendJson(res, 503, { error: `Venda online dos guias ainda não liberada (${missing.map((guide) => guide.title).join(", ")}).` });
+      }
       total = guidesTotal;
       reference = `guias:${guides.map((guide) => guide.id).join(",")}`;
       item = {
