@@ -1,6 +1,19 @@
-# Configuração da hospedagem na Cloudflare Pages.
+# Configuração da hospedagem na Cloudflare (Worker com arquivos estáticos).
+# Build: npm run build  ·  Implantação: npx wrangler deploy
 name = "nutritions-life"
-pages_build_output_dir = "dist"
+main = "worker.js"
 compatibility_date = "2025-06-01"
 # Necessário para as funções de pagamento (node:crypto e Buffer).
 compatibility_flags = ["nodejs_compat"]
+# Mantém as variáveis cadastradas no painel a cada nova implantação.
+keep_vars = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# As rotas de pagamento passam pelo Worker antes de procurar arquivos.
+run_worker_first = ["/api/*"]
+
+[observability]
+enabled = true

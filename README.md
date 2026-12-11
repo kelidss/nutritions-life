@@ -29,16 +29,18 @@ Fluxo:
 | `api/webhook.js` | Notificação do Mercado Pago + e-mail |
 | `api/_lib/shared.js` | Preço, assinatura dos links, chamadas ao Mercado Pago e e-mail |
 
-### Publicar na Cloudflare Pages (hospedagem oficial)
+### Publicar na Cloudflare (hospedagem oficial: Worker com arquivos estáticos)
 
-As rotas `/api/*` rodam como Pages Functions: cada arquivo em `functions/api/` chama a função correspondente de `api/` através de `api/_lib/cloudflare.js`. O `wrangler.toml` define a pasta publicada (`dist`) e liga `nodejs_compat`.
+`worker.js` recebe todas as requisições: `/api/*` vai para as funções de `api/` (via `api/_lib/cloudflare.js`) e o resto é servido de `dist/`. O `wrangler.toml` liga `nodejs_compat` e mantém as variáveis do painel (`keep_vars`).
 
-1. Cloudflare → **Workers e Pages** → **Criar** → aba **Pages** → **Conectar ao Git** → repositório `kelidss/nutritions-life`.
-2. Build: comando `npm run build`, pasta de saída `dist`.
-3. Em **Configurações → Variáveis e segredos**, cadastre as variáveis do `.env.example` (token como **Segredo**).
-4. Em **Domínios personalizados**, adicione `nutritionslife.com.br` e `www.nutritionslife.com.br`.
+1. Cloudflare → **Workers e Pages** → **Criar aplicativo** → **Do repositório Git** → **Continuar com GitHub** → repositório `kelidss/nutritions-life`.
+2. Comando de build: `npm run build` · Comando de implantação: `npx wrangler deploy`.
+3. No Worker, **Configurações → Variáveis e segredos**: cadastre as variáveis do `.env.example`, todas do tipo **Segredo**.
+4. **Configurações → Domínios e rotas → Adicionar → Domínio personalizado**: `nutritionslife.com.br` e `www.nutritionslife.com.br`.
 
-Testar localmente no ambiente da Cloudflare: copie as variáveis para `.dev.vars`, rode `npm run build` e depois `npx wrangler pages dev dist`.
+Nenhum arquivo em `public/` pode passar de 25 MiB (limite da Cloudflare).
+
+Testar localmente no ambiente da Cloudflare: copie as variáveis para `.dev.vars`, rode `npm run build` e depois `npx wrangler dev`.
 
 ### Publicar na Vercel (alternativa)
 
