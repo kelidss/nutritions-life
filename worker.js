@@ -13,7 +13,14 @@ const routes = {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    // Endereço único: www.nutritionslife.com.br → nutritionslife.com.br
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     const handler = routes[pathname.replace(/\/$/, "")];
     if (handler) return runNodeHandler(handler, { request, env });
     if (pathname.startsWith("/api/")) {
