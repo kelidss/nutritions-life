@@ -150,7 +150,7 @@ export function SplitTitle({ as: Tag = "h2", lines, className = "" }) {
   let index = 0;
   return (
     <Tag className={`split ${className}`} data-reveal="split">
-      {lines.map((line) => {
+      {lines.map((line, lineIndex) => {
         const emphasis = line.startsWith("*");
         const words = (emphasis ? line.slice(1) : line).split(" ");
         const content = words.map((word, position) => {
@@ -170,7 +170,13 @@ export function SplitTitle({ as: Tag = "h2", lines, className = "" }) {
             </Fragment>
           );
         });
-        return <span className="split__line" key={line}>{emphasis ? <em>{content}</em> : content}</span>;
+        // O espaço entre linhas evita que o Google leia "suamelhor" em vez de "sua melhor".
+        return (
+          <Fragment key={line}>
+            {lineIndex > 0 && " "}
+            <span className="split__line">{emphasis ? <em>{content}</em> : content}</span>
+          </Fragment>
+        );
       })}
     </Tag>
   );

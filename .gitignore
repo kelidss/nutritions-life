@@ -41,3 +41,4 @@ desktop.ini
 # Credenciais locais da Cloudflare (wrangler)
 .dev.vars
 .wrangler/
+dist-ssr/

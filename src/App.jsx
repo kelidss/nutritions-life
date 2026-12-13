@@ -118,7 +118,7 @@ function Hero({ ready }) {
           <div className="hs__copy">
             <p className="hero__kicker">Nutricionista em Maracanaú · CRN 14913</p>
             <h1 className="hero__title hs__title">
-              <span className="hero__line"><span>Alimente a sua</span></span>
+              <span className="hero__line"><span>Alimente a sua</span></span>{" "}
               <span className="hero__line"><span><em>melhor versão.</em></span></span>
             </h1>
             <p className="hero__lead">
@@ -906,7 +906,7 @@ function Faq() {
           <SplitTitle lines={["Tire suas", "*dúvidas."]} />
           <p data-reveal>Não encontrou o que procura? Mande uma mensagem — a resposta vem direto de mim.</p>
           <div className="faq__card" data-reveal>
-            <img src="/assets/anderson-cutout-2.png" alt="" loading="lazy" />
+            <img src="/assets/anderson-cutout-2.png" alt="Nutricionista Anderson Oliveira" loading="lazy" />
             <div>
               <p>ficou alguma dúvida?</p>
               <strong>Me chama, eu respondo pessoalmente.</strong>
